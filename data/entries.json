@@ -413,5 +413,10 @@
     "date": "2026-11-27",
     "day": 86,
     "entry": "Read about the CAP theorem again -- it never stops being relevant."
+  },
+  {
+    "date": "2026-11-28",
+    "day": 87,
+    "entry": "Today I let a linter yell at me until my code was actually clean."
   }
 ]

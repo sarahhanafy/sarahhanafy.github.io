@@ -334,3 +334,7 @@ Tried timeboxing my debugging sessions. Helped me step back and think clearer.
 
 Read about the CAP theorem again -- it never stops being relevant.
 
+## 2026-11-28 (day 87)
+
+Today I let a linter yell at me until my code was actually clean.
+
