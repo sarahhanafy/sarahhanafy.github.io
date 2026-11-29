@@ -418,5 +418,10 @@
     "date": "2026-11-28",
     "day": 87,
     "entry": "Today I let a linter yell at me until my code was actually clean."
+  },
+  {
+    "date": "2026-11-29",
+    "day": 88,
+    "entry": "Discovered a neat regex trick for parsing log files."
   }
 ]

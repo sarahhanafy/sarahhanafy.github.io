@@ -1,6 +1,6 @@
 {
-  "date": "2026-11-28",
-  "day_number": 87,
-  "entry": "Today I let a linter yell at me until my code was actually clean.",
-  "updated_at": "2026-11-28T20:53:30+00:00"
+  "date": "2026-11-29",
+  "day_number": 88,
+  "entry": "Discovered a neat regex trick for parsing log files.",
+  "updated_at": "2026-11-29T22:07:05+00:00"
 }

@@ -338,3 +338,7 @@ Read about the CAP theorem again -- it never stops being relevant.
 
 Today I let a linter yell at me until my code was actually clean.
 
+## 2026-11-29 (day 88)
+
+Discovered a neat regex trick for parsing log files.
+
