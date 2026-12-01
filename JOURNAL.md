@@ -342,3 +342,7 @@ Today I let a linter yell at me until my code was actually clean.
 
 Discovered a neat regex trick for parsing log files.
 
+## 2026-12-01 (day 90)
+
+Learned the real difference between authentication and authorization today.
+

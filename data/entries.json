@@ -423,5 +423,10 @@
     "date": "2026-11-29",
     "day": 88,
     "entry": "Discovered a neat regex trick for parsing log files."
+  },
+  {
+    "date": "2026-12-01",
+    "day": 90,
+    "entry": "Learned the real difference between authentication and authorization today."
   }
 ]
