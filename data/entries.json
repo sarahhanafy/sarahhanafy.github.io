@@ -428,5 +428,10 @@
     "date": "2026-12-01",
     "day": 90,
     "entry": "Learned the real difference between authentication and authorization today."
+  },
+  {
+    "date": "2026-12-02",
+    "day": 91,
+    "entry": "Today's small joy: a green CI pipeline on the first try."
   }
 ]

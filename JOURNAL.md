@@ -346,3 +346,7 @@ Discovered a neat regex trick for parsing log files.
 
 Learned the real difference between authentication and authorization today.
 
+## 2026-12-02 (day 91)
+
+Today's small joy: a green CI pipeline on the first try.
+
