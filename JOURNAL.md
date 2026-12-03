@@ -350,3 +350,7 @@ Learned the real difference between authentication and authorization today.
 
 Today's small joy: a green CI pipeline on the first try.
 
+## 2026-12-03 (day 92)
+
+Read about event sourcing as an alternative to plain CRUD.
+

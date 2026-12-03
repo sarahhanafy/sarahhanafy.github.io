@@ -433,5 +433,10 @@
     "date": "2026-12-02",
     "day": 91,
     "entry": "Today's small joy: a green CI pipeline on the first try."
+  },
+  {
+    "date": "2026-12-03",
+    "day": 92,
+    "entry": "Read about event sourcing as an alternative to plain CRUD."
   }
 ]
