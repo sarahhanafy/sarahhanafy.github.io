@@ -438,5 +438,10 @@
     "date": "2026-12-03",
     "day": 92,
     "entry": "Read about event sourcing as an alternative to plain CRUD."
+  },
+  {
+    "date": "2026-12-04",
+    "day": 93,
+    "entry": "Practiced explaining a technical concept in plain English. Harder than coding it."
   }
 ]
