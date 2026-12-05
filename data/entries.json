@@ -443,5 +443,10 @@
     "date": "2026-12-04",
     "day": 93,
     "entry": "Practiced explaining a technical concept in plain English. Harder than coding it."
+  },
+  {
+    "date": "2026-12-05",
+    "day": 94,
+    "entry": "Today I appreciated semantic versioning. Rules that actually save headaches."
   }
 ]
