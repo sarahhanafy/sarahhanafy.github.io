@@ -362,3 +362,7 @@ Practiced explaining a technical concept in plain English. Harder than coding it
 
 Today I appreciated semantic versioning. Rules that actually save headaches.
 
+## 2026-12-06 (day 95)
+
+Explored feature flags for shipping code safely. Small change, big confidence boost.
+
