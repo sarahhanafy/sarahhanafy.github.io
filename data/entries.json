@@ -453,5 +453,10 @@
     "date": "2026-12-06",
     "day": 95,
     "entry": "Explored feature flags for shipping code safely. Small change, big confidence boost."
+  },
+  {
+    "date": "2026-12-08",
+    "day": 97,
+    "entry": "Today's takeaway: a good README saves future-me so much time."
   }
 ]

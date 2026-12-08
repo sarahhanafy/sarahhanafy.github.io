@@ -366,3 +366,7 @@ Today I appreciated semantic versioning. Rules that actually save headaches.
 
 Explored feature flags for shipping code safely. Small change, big confidence boost.
 
+## 2026-12-08 (day 97)
+
+Today's takeaway: a good README saves future-me so much time.
+
