@@ -370,3 +370,7 @@ Explored feature flags for shipping code safely. Small change, big confidence bo
 
 Today's takeaway: a good README saves future-me so much time.
 
+## 2026-12-09 (day 98)
+
+Tinkered with cron expressions until they finally did what I meant.
+
