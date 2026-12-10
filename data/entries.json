@@ -463,5 +463,10 @@
     "date": "2026-12-09",
     "day": 98,
     "entry": "Tinkered with cron expressions until they finally did what I meant."
+  },
+  {
+    "date": "2026-12-10",
+    "day": 99,
+    "entry": "Read about the difference between horizontal and vertical scaling."
   }
 ]

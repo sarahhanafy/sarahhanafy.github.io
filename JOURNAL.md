@@ -374,3 +374,7 @@ Today's takeaway: a good README saves future-me so much time.
 
 Tinkered with cron expressions until they finally did what I meant.
 
+## 2026-12-10 (day 99)
+
+Read about the difference between horizontal and vertical scaling.
+
