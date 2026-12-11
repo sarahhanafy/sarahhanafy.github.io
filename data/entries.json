@@ -468,5 +468,10 @@
     "date": "2026-12-10",
     "day": 99,
     "entry": "Read about the difference between horizontal and vertical scaling."
+  },
+  {
+    "date": "2026-12-11",
+    "day": 100,
+    "entry": "Today I fixed a bug that only happened in one specific timezone. Fun times."
   }
 ]
