@@ -473,5 +473,10 @@
     "date": "2026-12-11",
     "day": 100,
     "entry": "Today I fixed a bug that only happened in one specific timezone. Fun times."
+  },
+  {
+    "date": "2026-12-12",
+    "day": 101,
+    "entry": "Learned about optimistic vs pessimistic locking in databases."
   }
 ]
