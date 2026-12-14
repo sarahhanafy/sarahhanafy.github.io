@@ -288,7 +288,14 @@
         else if (dist === 1) slide.classList.add("is-near");
       });
       var realIndex = realIndexOf(current);
-      dots.forEach(function (dot, i) { dot.classList.toggle("is-active", i === realIndex); });
+      var mid = Math.floor(realCount / 2);
+      dots.forEach(function (dot, i) {
+        dot.classList.toggle("is-active", i === realIndex);
+        // Reorder (via flex order) so the active dot always sits in the
+        // middle with the same number of dots wrapped around it on each
+        // side -- a little cycle of its own, echoing the photo carousel.
+        dot.style.order = (i - realIndex + mid + realCount) % realCount;
+      });
     }
 
     function settle() {
