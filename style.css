@@ -10,6 +10,8 @@
   --gold: #d9c9ae;        /* warm tan -- only used on dark surfaces (tooltip, lightbox) */
   --gold-dk: #b89b78;
   --lav: #ebe4da;         /* soft warm taupe -- card / section backgrounds */
+  --stat-1: #f1e9dc;      /* stat-tile gradient, lightest */
+  --stat-2: #d9bf9c;      /* stat-tile gradient, middle */
   --ink: #4a3324;         /* same as --purple: one ink color for all headings/text */
   --white: #f6f3ec;       /* warm ivory -- page background */
   --body: #5b5349;        /* muted warm brown -- paragraph text */
@@ -258,12 +260,13 @@ body {
   letter-spacing: 0.13em;
 }
 
-/* All three tiles read as one uniform taupe card now -- no more
-   purple/gold/ink color-coding per tile. */
-.stat-purple,
-.stat-gold,
+/* Three stats, three stops along one warm gradient -- light tan up to
+   the same coffee brown used everywhere else, instead of three
+   unrelated hues. */
+.stat-purple { background: var(--stat-1); color: var(--ink); }
+.stat-gold   { background: var(--stat-2); color: var(--ink); }
 .stat-lav,
-.stat-ink { background: var(--lav); color: var(--ink); }
+.stat-ink    { background: var(--purple); color: var(--white); }
 
 /* ---------- work rows ---------- */
 
@@ -707,16 +710,26 @@ footer a:hover { color: var(--purple); text-decoration: underline; text-underlin
   padding: 1.5rem 1.6rem;
 }
 
+.project-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin: 0 0 0.6rem;
+}
+
 .project-card h3 {
   font-family: "Poppins", sans-serif;
   font-weight: 800;
   font-size: 1.15rem;
-  margin: 0 0 0.6rem;
+  margin: 0;
   color: var(--ink);
 }
 
 .project-card .project-org {
   display: inline-block;
+  flex-shrink: 0;
   font-family: "Poppins", sans-serif;
   font-size: 0.68rem;
   font-weight: 700;
@@ -726,7 +739,7 @@ footer a:hover { color: var(--purple); text-decoration: underline; text-underlin
   background: var(--lav);
   padding: 0.2rem 0.6rem;
   border-radius: 6px;
-  margin: 0 0 0.85rem;
+  white-space: nowrap;
 }
 
 .project-card p { margin: 0 0 0.6rem; font-size: 0.95rem; }
