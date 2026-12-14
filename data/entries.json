@@ -483,5 +483,10 @@
     "date": "2026-12-13",
     "day": 102,
     "entry": "Spent time thinking about naming things. The hardest problem, as always."
+  },
+  {
+    "date": "2026-12-14",
+    "day": 103,
+    "entry": "Today's curiosity: how git actually stores objects under the hood."
   }
 ]
