@@ -119,42 +119,10 @@ body {
 /* ---------- hero ---------- */
 
 .hero {
-  position: relative;
-  overflow: hidden;
   background: var(--white);
   color: var(--ink);
   padding: 5.5rem 1.5rem 6rem;
   text-align: center;
-}
-
-/* Soft blurred color -- the same gradient family as the stat tiles --
-   sitting behind the hero text so the section isn't just flat ivory. */
-.hero-blobs { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-
-.hero-blobs::before,
-.hero-blobs::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(70px);
-}
-
-.hero-blobs::before {
-  width: 26rem;
-  height: 26rem;
-  top: -9rem;
-  left: -8rem;
-  background: var(--stat-2);
-  opacity: 0.4;
-}
-
-.hero-blobs::after {
-  width: 22rem;
-  height: 22rem;
-  bottom: -11rem;
-  right: -6rem;
-  background: var(--purple);
-  opacity: 0.16;
 }
 
 .hero-inner { position: relative; z-index: 1; max-width: 60rem; margin: 0 auto; }
