@@ -418,7 +418,11 @@ footer a:hover { color: var(--white); text-decoration: underline; text-underline
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  /* Without the scroll animation the two looping copies of the ticker text
+     would just sit side by side, reading as duplicated text -- hide the
+     second (duplicate) copy so reduced-motion visitors see it once. */
   .ticker-track { animation: none; }
+  .ticker-track span:nth-child(2) { display: none; }
   .reveal { opacity: 1; transform: none; }
   * { transition-duration: 0.01ms !important; }
 }
@@ -682,4 +686,60 @@ footer a:hover { color: var(--white); text-decoration: underline; text-underline
   color: var(--purple);
   border-bottom-color: var(--purple);
   outline: none;
+}
+
+/* ---------- projects ---------- */
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.project-card {
+  background: var(--white);
+  border: 2px solid var(--line);
+  border-radius: 4px;
+  padding: 1.5rem 1.6rem;
+}
+
+.project-card h3 {
+  font-family: "Archivo Black", Impact, sans-serif;
+  font-size: 1.15rem;
+  margin: 0 0 0.6rem;
+  color: var(--ink);
+}
+
+.project-card p { margin: 0 0 0.6rem; font-size: 0.95rem; }
+.project-card p:last-child { margin-bottom: 0; }
+
+.project-tech {
+  font-family: "Space Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--purple);
+}
+
+.project-link {
+  display: inline-block;
+  font-family: "Space Mono", monospace;
+  font-size: 0.82rem;
+  color: var(--purple);
+  text-decoration: none;
+  font-weight: 700;
+  margin-top: 0.2rem;
+}
+
+.project-link:hover,
+.project-link:focus-visible { text-decoration: underline; text-underline-offset: 4px; outline: none; }
+
+.prose-courses {
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin-top: 1.15rem !important;
+}
+
+@media (max-width: 760px) {
+  .projects-grid { grid-template-columns: 1fr; }
 }

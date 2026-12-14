@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=15" />
+  <link rel="stylesheet" href="style.css?v=16" />
 </head>
 <body>
 
@@ -27,6 +27,7 @@
     <nav>
       <a href="#about">about</a>
       <a href="#work">work</a>
+      <a href="#projects">projects</a>
       <a href="design.html">design</a>
       <a href="notes.html">notes</a>
     </nav>
@@ -39,7 +40,8 @@
       <p class="hero-tag">building tomorrow, one commit at a time</p>
       <p class="hero-sub">
         Computer science at the University of Washington.<br />
-        Software engineering, data, and the occasional website.
+        Software engineering, data, and the occasional website.<br />
+        Focused on applied AI and full-stack products.
       </p>
       <div class="buttons">
         <a class="btn" href="https://github.com/sarahhanafy" target="_blank" rel="noopener">GITHUB</a>
@@ -67,9 +69,14 @@
             I spent the summer of 2026 on the GTM platform team at Atlassian as
             a software engineering intern, and before that worked on AI data
             engineering at GoDaddy. During the school year I do research at UW,
-            work on the website for TEDxUofW, Vice Chair of Muslims in CSE,
-            work as an Allen School ambassador, and run the social media for
+            work on the website for TEDxUofW, and run the social media for
             the Arab Student Association.
+          </p>
+          <p class="prose-courses">
+            <strong>Relevant coursework:</strong> Introduction to Algorithms,
+            Data Structures and Parallelism, Database System Internals,
+            Systems Programming, Introduction to Artificial Intelligence,
+            Data Visualization.
           </p>
         </div>
       </div>
@@ -101,7 +108,7 @@
         <li>
           <span class="row-role">Ambassador</span>
           <span class="row-org">Paul G. Allen School</span>
-          <span class="row-meta">FALL 2026 &ndash; PRESENT</span>
+          <span class="row-meta">SUMMER 2026 &ndash; PRESENT</span>
         </li>
         <li>
           <span class="row-role">Software Engineering Intern</span>
@@ -111,7 +118,7 @@
         <li>
           <span class="row-role">Research Assistant</span>
           <span class="row-org">University of Washington</span>
-          <span class="row-meta">FALL 2025 &ndash; PRESENT</span>
+          <span class="row-meta">WINTER 2026 &ndash; PRESENT</span>
         </li>
         <li>
           <span class="row-role">Web Developer</span>
@@ -119,14 +126,14 @@
           <span class="row-meta">FALL 2025 &ndash; PRESENT</span>
         </li>
         <li>
-          <span class="row-role">AI Engineering Intern</span>
+          <span class="row-role">AI Engineer Intern</span>
           <span class="row-org">GoDaddy</span>
           <span class="row-meta">SUMMER 2025</span>
         </li>
         <li>
           <span class="row-role">Vice Chair</span>
           <span class="row-org">Muslims in Computer Science &amp; Engineering</span>
-          <span class="row-meta">SPRING 2025 &ndash; PRESENT</span>
+          <span class="row-meta">FALL 2025 &ndash; PRESENT</span>
         </li>
         <li>
           <span class="row-role">Front-End Developer &amp; Media Intern</span>
@@ -137,10 +144,54 @@
     </div>
   </section>
 
+  <!-- projects -->
+  <section class="band band-lav" id="projects">
+    <div class="inner">
+      <h2>Projects</h2>
+      <div class="projects-grid">
+        <article class="project-card">
+          <h3>AI Insights Engine</h3>
+          <p>
+            Grounded LLM-generated summaries for a GTM analytics surface,
+            checked against the underlying chart data before they reach the
+            page.
+          </p>
+          <p class="project-tech">React &middot; TypeScript &middot; LLM summarization</p>
+        </article>
+        <article class="project-card">
+          <h3>LLM Research Extraction Pipeline</h3>
+          <p>
+            An extraction pipeline built over a 3,000+ paper corpus,
+            studying tone and empathy in chatbot conversations.
+          </p>
+          <p class="project-tech">Python &middot; NLP &middot; LLMs</p>
+        </article>
+        <article class="project-card">
+          <h3>Can I Afford It?</h3>
+          <p>
+            An interactive visualization comparing rent against entry-level
+            pay across U.S. metros, built from Zillow and BLS data.
+          </p>
+          <p class="project-tech">D3.js &middot; Data Visualization</p>
+        </article>
+        <article class="project-card">
+          <h3>What&rsquo;s Cooking</h3>
+          <p>
+            A local event-discovery app for pop-up cafes, open courts, and
+            hikes nearby &mdash; built with a team at DubHacks 2026.
+          </p>
+          <p class="project-tech">Built at DubHacks 2026</p>
+          <a class="project-link" href="https://github.com/sarahhanafy/dubhacks-26" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <footer>
     <div class="inner footer-inner">
       <span class="foot-mark">SARAH HANAFY</span>
       <span class="foot-links">
+        <a href="mailto:shanafy@uw.edu">Email</a>
         <a href="https://github.com/sarahhanafy" target="_blank" rel="noopener">GitHub</a>
         <a href="https://github.com/sarahhanafy/sarahhanafy.github.io">Source</a>
       </span>
