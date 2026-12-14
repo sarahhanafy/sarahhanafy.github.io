@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=23" />
+  <link rel="stylesheet" href="style.css?v=24" />
 </head>
 <body>
 
@@ -62,37 +62,71 @@
         </a>
       </div>
     </div>
-  </section>
 
-  <!-- about -->
-  <section class="band band-white" id="about">
-    <div class="inner">
-      <h2>About</h2>
-      <div class="about-grid">
-        <img class="headshot" src="images/headshot.jpg" width="760" height="950"
-             alt="Sarah Hanafy" />
-        <div class="prose">
-          <p>
-            I study computer science at the Paul G. Allen School, minoring in
-            business administration, and I graduate in Spring 2028. I am
-            passionate about software engineering, AI, startups &amp;
-            entrepreneurship, and creating impactful tech!
-          </p>
-          <p>
-            I spent the summer of 2026 on the GTM platform team at Atlassian as
-            a software engineering intern, and before that worked on AI data
-            engineering at GoDaddy. During the school year I do research at UW,
-            work on the website for TEDxUofW, and run the social media for
-            the Arab Student Association.
-          </p>
-          <p class="prose-courses">
-            <strong>Relevant coursework:</strong> Introduction to Algorithms,
-            Data Structures and Parallelism, Database System Internals,
-            Systems Programming, Introduction to Artificial Intelligence,
-            Data Visualization.
-          </p>
+    <!-- about, folded into the same landing section -->
+    <div class="hero-about" id="about">
+      <div class="inner">
+        <div class="about-grid">
+          <img class="headshot" src="images/headshot.jpg" width="760" height="950"
+               alt="Sarah Hanafy" />
+          <div class="prose">
+            <p>
+              I study computer science at the Paul G. Allen School, minoring in
+              business administration, and I graduate in Spring 2028. I am
+              passionate about software engineering, AI, startups &amp;
+              entrepreneurship, and creating impactful tech!
+            </p>
+            <p>
+              I spent the summer of 2026 on the GTM platform team at Atlassian as
+              a software engineering intern, and before that worked on AI data
+              engineering at GoDaddy. During the school year I do research at UW,
+              work on the website for TEDxUofW, and run the social media for
+              the Arab Student Association.
+            </p>
+            <p class="prose-courses">
+              <strong>Relevant coursework:</strong> Introduction to Algorithms,
+              Data Structures and Parallelism, Database System Internals,
+              Systems Programming, Introduction to Artificial Intelligence,
+              Data Visualization.
+            </p>
+          </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- fun about: a little carousel of life outside of code -->
+  <section class="band band-white" id="fun-about">
+    <div class="inner">
+      <h2>Outside of code</h2>
+      <p class="lead">Sports, mountains, research posters, and whatever I'm building next.</p>
+      <div class="fun-carousel" id="funCarousel">
+        <button class="fc-nav fc-prev" type="button" aria-label="Previous photo">&#8249;</button>
+        <div class="fc-track" id="funTrack">
+          <figure class="fc-slide">
+            <img src="about/01-outside-rainier.jpg" alt="Pointing up toward the summit on a snowy trail at Mt. Rainier" loading="lazy" />
+            <figcaption><span class="fc-tag">Outside</span><span class="fc-text">Mt. Rainier</span></figcaption>
+          </figure>
+          <figure class="fc-slide">
+            <img src="about/02-outside-banff.jpg" alt="Standing on a ridge overlooking Lake Louise in Banff National Park" loading="lazy" />
+            <figcaption><span class="fc-tag">Outside</span><span class="fc-text">Banff, Canada</span></figcaption>
+          </figure>
+          <figure class="fc-slide">
+            <img src="about/03-sports-worldcup.jpg" alt="Holding up an Egypt flag at a FIFA World Cup match in Seattle" loading="lazy" />
+            <figcaption><span class="fc-tag">Sports</span><span class="fc-text">Egypt &#64; the World Cup</span></figcaption>
+          </figure>
+          <figure class="fc-slide">
+            <img src="about/04-building-dubhacks.jpg" alt="Posing in front of the DubHacks balloon sign with a fellow organizer" loading="lazy" />
+            <figcaption><span class="fc-tag">Building</span><span class="fc-text">DubHacks</span></figcaption>
+          </figure>
+          <figure class="fc-slide">
+            <img src="about/05-research-poster.jpg" alt="Presenting a research poster on AI communication styles at the Allen School" loading="lazy" />
+            <figcaption><span class="fc-tag">Research</span><span class="fc-text">UW CSE</span></figcaption>
+          </figure>
+        </div>
+        <button class="fc-nav fc-next" type="button" aria-label="Next photo">&#8250;</button>
+      </div>
+      <div class="fc-dots" id="funDots"></div>
     </div>
   </section>
 

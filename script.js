@@ -239,4 +239,63 @@
     // Never let a missed frame leave a section invisible.
     setTimeout(function () { targets.forEach(function (el) { el.classList.add("in"); }); }, 3000);
   }
+
+  // ---------- fun carousel (About) ----------
+  var funTrack = document.getElementById("funTrack");
+  var funCarousel = document.getElementById("funCarousel");
+  var funDotsWrap = document.getElementById("funDots");
+
+  if (funTrack && funCarousel && funDotsWrap) {
+    var slides = Array.prototype.slice.call(funTrack.children);
+    var current = 0;
+    var timer = null;
+
+    slides.forEach(function (slide, i) {
+      var dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "fc-dot";
+      dot.setAttribute("aria-label", "Go to photo " + (i + 1));
+      dot.addEventListener("click", function () { goTo(i, true); });
+      funDotsWrap.appendChild(dot);
+      slide.addEventListener("click", function () { goTo(i, true); });
+    });
+    var dots = Array.prototype.slice.call(funDotsWrap.children);
+
+    function updateClasses() {
+      slides.forEach(function (slide, i) {
+        slide.classList.remove("is-center", "is-near");
+        var dist = Math.min(
+          Math.abs(i - current),
+          slides.length - Math.abs(i - current)
+        );
+        if (dist === 0) slide.classList.add("is-center");
+        else if (dist === 1) slide.classList.add("is-near");
+      });
+      dots.forEach(function (dot, i) { dot.classList.toggle("is-active", i === current); });
+    }
+
+    function goTo(i, userInitiated) {
+      current = (i + slides.length) % slides.length;
+      slides[current].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      updateClasses();
+      if (userInitiated) restart();
+    }
+
+    function restart() {
+      if (timer) clearInterval(timer);
+      if (reduced) return;
+      timer = setInterval(function () { goTo(current + 1); }, 4000);
+    }
+
+    var prevBtn = funCarousel.querySelector(".fc-prev");
+    var nextBtn = funCarousel.querySelector(".fc-next");
+    if (prevBtn) prevBtn.addEventListener("click", function () { goTo(current - 1, true); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { goTo(current + 1, true); });
+
+    funCarousel.addEventListener("mouseenter", function () { if (timer) clearInterval(timer); });
+    funCarousel.addEventListener("mouseleave", restart);
+
+    updateClasses();
+    restart();
+  }
 })();
