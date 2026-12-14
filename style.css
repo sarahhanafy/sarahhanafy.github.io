@@ -1,19 +1,20 @@
 /* Sarah Hanafy — personal site */
 
 :root {
-  /* "Vanilla Latte" palette -- warm cream, espresso, and caramel.
-     Variable names kept from the old themes so the rest of this file
-     (and the JS) didn't need to change, just the values. */
-  --purple: #4a3b2a;      /* espresso -- primary (hero, nav, buttons) */
-  --purple-dk: #342a1d;
-  --gold: #d9a567;        /* honey caramel -- accent, AA-safe on dark bg */
-  --gold-dk: #8c5e3c;      /* deeper caramel -- for light backgrounds */
-  --lav: #f3e9dc;         /* warm cream -- pale section tint */
-  --ink: #2b2016;         /* near-black espresso */
-  --white: #ffffff;
-  --body: #3a2e22;        /* warm dark-brown body text */
-  --muted: #7d6b58;       /* warm taupe for secondary text */
-  --line: #efe4d4;        /* pale cream divider */
+  /* Ivory / taupe / coffee-brown -- flat, no colored blocks, one ink
+     color doing all the work. Variable names kept from the old themes
+     so the rest of this file (and the JS) didn't need to change, just
+     the values. */
+  --purple: #4a3324;      /* coffee brown -- the one accent/ink color */
+  --purple-dk: #3a2819;
+  --gold: #d9c9ae;        /* warm tan -- only used on dark surfaces (tooltip, lightbox) */
+  --gold-dk: #b89b78;
+  --lav: #ebe4da;         /* soft warm taupe -- card / section backgrounds */
+  --ink: #4a3324;         /* same as --purple: one ink color for all headings/text */
+  --white: #f6f3ec;       /* warm ivory -- page background */
+  --body: #5b5349;        /* muted warm brown -- paragraph text */
+  --muted: #6b6153;       /* lighter warm brown -- secondary/meta text */
+  --line: #ddd3c4;        /* pale warm divider */
 }
 
 * { box-sizing: border-box; }
@@ -67,13 +68,12 @@ body {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: var(--purple);
+  background: var(--white);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   padding: 0.9rem 1.75rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .nav-mark {
@@ -81,15 +81,15 @@ body {
   font-weight: 700;
   font-size: 1.1rem;
   letter-spacing: 0.12em;
-  color: var(--white);
+  color: var(--purple);
   text-decoration: none;
-  border: 2px solid var(--gold);
+  border: 2px solid var(--purple);
   border-radius: 8px;
   padding: 0.3rem 0.7rem;
-  transition: border-color 0.15s ease, background 0.15s ease;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
 }
 
-.nav-mark:hover { color: var(--gold); }
+.nav-mark:hover { background: var(--purple); color: var(--white); }
 
 .nav nav { display: flex; gap: 0.35rem; }
 
@@ -97,7 +97,7 @@ body {
 .nav nav a {
   font-family: "Poppins", sans-serif;
   font-size: 1rem;
-  color: rgba(255, 255, 255, 0.88);
+  color: var(--body);
   text-decoration: none;
   letter-spacing: 0.04em;
   padding: 0.55rem 0.9rem;
@@ -107,7 +107,7 @@ body {
 
 .nav nav a:hover,
 .nav nav a:focus-visible {
-  color: var(--white);
+  color: var(--purple);
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 6px;
@@ -117,22 +117,21 @@ body {
 /* ---------- hero ---------- */
 
 .hero {
-  background: var(--purple);
-  color: var(--white);
+  background: var(--white);
+  color: var(--ink);
   padding: 5.5rem 1.5rem 6rem;
   text-align: center;
-  border-bottom: 10px solid var(--gold);
 }
 
 .hero-inner { max-width: 60rem; margin: 0 auto; }
 
 .hero h1 {
-  font-family: "Fraunces", Georgia, serif;
-  font-weight: 500;
+  font-family: "Poppins", sans-serif;
+  font-weight: 800;
   font-size: clamp(2.8rem, 12vw, 7.5rem);
   line-height: 1;
-  letter-spacing: 0;
-  margin: 0 0 1.1rem;
+  letter-spacing: -0.01em;
+  margin: 0 0 1.75rem;
 }
 
 .hero-tag {
@@ -140,7 +139,7 @@ body {
   font-size: clamp(0.78rem, 2.2vw, 1rem);
   letter-spacing: 0.04em;
   margin: 0 0 2rem;
-  color: var(--gold);
+  color: var(--body);
 }
 
 .hero-sub {
@@ -148,7 +147,7 @@ body {
   line-height: 1.65;
   margin: 0 auto 2.5rem;
   max-width: 34rem;
-  color: rgba(255, 255, 255, 0.86);
+  color: var(--body);
 }
 
 /* ---------- buttons ---------- */
@@ -166,8 +165,8 @@ body {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-decoration: none;
-  color: var(--white);
-  border: 2px solid var(--white);
+  color: var(--ink);
+  border: 2px solid var(--ink);
   background: transparent;
   padding: 0.85rem 1.6rem;
   border-radius: 8px;
@@ -175,10 +174,10 @@ body {
   transition: background 0.15s ease, color 0.15s ease;
 }
 
-.btn:hover { background: var(--white); color: var(--purple); }
+.btn:hover { background: var(--ink); color: var(--white); }
 
-.btn-solid { background: var(--white); color: var(--purple); }
-.btn-solid:hover { background: transparent; color: var(--white); }
+.btn-solid { background: var(--ink); color: var(--white); }
+.btn-solid:hover { background: transparent; color: var(--ink); }
 
 .btn-small {
   font-size: 0.74rem;
@@ -198,9 +197,11 @@ body {
 .band-lav { background: var(--lav); }
 
 .band h2 {
-  font-family: "Fraunces", Georgia, serif;
+  font-family: "Poppins", sans-serif;
+  font-weight: 800;
   font-size: clamp(1.9rem, 5vw, 2.9rem);
   line-height: 1.1;
+  letter-spacing: -0.01em;
   margin: 0 0 1.75rem;
   color: var(--ink);
   text-transform: none;
@@ -218,7 +219,6 @@ body {
   height: auto;
   display: block;
   border-radius: 8px;
-  border-bottom: 8px solid var(--gold);
 }
 
 .prose { max-width: 42rem; font-size: 1.04rem; }
@@ -245,7 +245,8 @@ body {
 }
 
 .stat-num {
-  font-family: "Fraunces", Georgia, serif;
+  font-family: "Poppins", sans-serif;
+  font-weight: 800;
   font-size: clamp(2.2rem, 7vw, 3.4rem);
   line-height: 1;
 }
@@ -257,10 +258,12 @@ body {
   letter-spacing: 0.13em;
 }
 
-.stat-purple { background: var(--purple); color: var(--white); }
-.stat-gold   { background: var(--gold);   color: var(--ink); }
-.stat-lav    { background: var(--lav);    color: var(--purple); }
-.stat-ink    { background: var(--ink);    color: var(--gold); }
+/* All three tiles read as one uniform taupe card now -- no more
+   purple/gold/ink color-coding per tile. */
+.stat-purple,
+.stat-gold,
+.stat-lav,
+.stat-ink { background: var(--lav); color: var(--ink); }
 
 /* ---------- work rows ---------- */
 
@@ -318,7 +321,7 @@ body {
   width: 13px;
   height: 13px;
   border-radius: 2px;
-  background: rgba(74, 59, 42, 0.13);
+  background: rgba(74, 51, 36, 0.13);
 }
 
 .cell.filled { background: var(--purple); }
@@ -339,10 +342,10 @@ body {
 
 .notes li {
   padding: 1rem 0;
-  border-top: 2px solid rgba(74, 59, 42, 0.14);
+  border-top: 2px solid rgba(74, 51, 36, 0.14);
 }
 
-.notes li:last-child { border-bottom: 2px solid rgba(74, 59, 42, 0.14); }
+.notes li:last-child { border-bottom: 2px solid rgba(74, 51, 36, 0.14); }
 
 .note-date {
   display: block;
@@ -388,8 +391,8 @@ body {
 /* ---------- footer ---------- */
 
 footer {
-  background: var(--ink);
-  color: rgba(255, 255, 255, 0.75);
+  background: var(--lav);
+  color: var(--body);
   padding: 2.5rem 0;
   font-family: "Poppins", sans-serif;
   font-size: 0.78rem;
@@ -404,10 +407,10 @@ footer {
   align-items: center;
 }
 
-.foot-mark { color: var(--gold); font-weight: 700; }
+.foot-mark { color: var(--purple); font-weight: 700; }
 .foot-links { display: flex; gap: 1.5rem; }
 footer a { color: inherit; text-decoration: none; }
-footer a:hover { color: var(--white); text-decoration: underline; text-underline-offset: 4px; }
+footer a:hover { color: var(--purple); text-decoration: underline; text-underline-offset: 4px; }
 
 /* ---------- reveal ---------- */
 
@@ -491,7 +494,8 @@ footer a:hover { color: var(--white); text-decoration: underline; text-underline
 }
 
 .shelf-head h2 {
-  font-family: "Fraunces", Georgia, serif;
+  font-family: "Poppins", sans-serif;
+  font-weight: 800;
   font-size: clamp(1.3rem, 3.5vw, 1.8rem);
   margin: 0;
   color: var(--ink);
@@ -529,7 +533,7 @@ footer a:hover { color: var(--white); text-decoration: underline; text-underline
 
 .rail::-webkit-scrollbar { height: 8px; }
 .rail::-webkit-scrollbar-track { background: transparent; }
-.rail::-webkit-scrollbar-thumb { background: rgba(74,59,42,0.35); border-radius: 8px; }
+.rail::-webkit-scrollbar-thumb { background: rgba(74,51,36,0.35); border-radius: 8px; }
 .rail:hover::-webkit-scrollbar-thumb { background: var(--purple); }
 
 /* Fixed height, width from the artwork's own ratio -- square posts come
@@ -589,7 +593,7 @@ footer a:hover { color: var(--white); text-decoration: underline; text-underline
   position: fixed;
   inset: 0;
   z-index: 60;
-  background: rgba(43, 32, 22, 0.94);
+  background: rgba(74, 51, 36, 0.94);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -704,7 +708,8 @@ footer a:hover { color: var(--white); text-decoration: underline; text-underline
 }
 
 .project-card h3 {
-  font-family: "Fraunces", Georgia, serif;
+  font-family: "Poppins", sans-serif;
+  font-weight: 800;
   font-size: 1.15rem;
   margin: 0 0 0.6rem;
   color: var(--ink);
