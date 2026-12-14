@@ -272,112 +272,76 @@
     setTimeout(function () { targets.forEach(function (el) { el.classList.add("in"); }); }, 3000);
   }
 
-  // ---------- fun carousel (About) ----------
-  // Real slides are cloned at each end (first clone appended after the
-  // last real slide, last clone prepended before the first) so the
-  // carousel can keep scrolling in one direction forever. Once a scroll
-  // lands on a clone, we silently (no animation) snap back to the real
-  // slide it's standing in for, so it looks like a seamless loop.
+  // ---------- fun carousel (beside the name in the hero) ----------
+  // A constant drift, not a step-then-pause slideshow: the track's
+  // scrollLeft is driven every frame at a fixed speed. The real slides
+  // are cloned (whole sets, back to back) until the track comfortably
+  // outruns the window, and once scrolled exactly one set-width we
+  // silently subtract that width -- same seamless-loop trick as the
+  // ticker, just applied to a row of photos instead of text. On every
+  // frame, whichever slide is nearest the track's center is scaled up
+  // and brightened, so the "current" photo is just whatever's drifting
+  // through the middle right now.
   var funTrack = document.getElementById("funTrack");
   var funCarousel = document.getElementById("funCarousel");
-  var funDotsWrap = document.getElementById("funDots");
 
-  if (funTrack && funCarousel && funDotsWrap) {
-    var allSlides = Array.prototype.slice.call(funTrack.children);
-    var realCount = allSlides.length - 2; // minus the two clones
-    var lastPos = allSlides.length - 1;
-    var current = 1; // start on the first real slide
-    var timer = null;
-    var settleTimer = null;
+  if (funTrack && funCarousel && funTrack.children.length) {
+    var realSlides = Array.prototype.slice.call(funTrack.children);
+    var realCount = realSlides.length;
+    var SPEED = 22; // px/sec -- slow and ambient, not a slideshow
 
-    for (var i = 0; i < realCount; i++) {
-      (function (i) {
-        var dot = document.createElement("button");
-        dot.type = "button";
-        dot.className = "fc-dot";
-        dot.setAttribute("aria-label", "Go to photo " + (i + 1));
-        dot.addEventListener("click", function () { goTo(i + 1, true); });
-        funDotsWrap.appendChild(dot);
-      })(i);
-    }
-    var dots = Array.prototype.slice.call(funDotsWrap.children);
-
-    allSlides.forEach(function (slide, pos) {
-      slide.addEventListener("click", function () { goTo(pos, true); });
-    });
-
-    function realIndexOf(pos) {
-      if (pos === 0) return realCount - 1;
-      if (pos === lastPos) return 0;
-      return pos - 1;
-    }
-
-    // Centers a slide within the track's own horizontal scroll, and
-    // nothing else. scrollIntoView looked equivalent but, on a track
-    // that starts the page far down, also scrolled the whole window
-    // down to it on first load -- this only ever touches funTrack.
-    function centerSlide(pos, smooth) {
-      var el = allSlides[pos];
-      var target = el.offsetLeft - (funTrack.clientWidth - el.clientWidth) / 2;
-      if (smooth) funTrack.scrollTo({ left: target, behavior: "smooth" });
-      else funTrack.scrollLeft = target;
-    }
-
-    function updateClasses() {
-      allSlides.forEach(function (slide, pos) {
-        slide.classList.remove("is-center", "is-near");
-        var dist = Math.abs(pos - current);
-        if (dist === 0) slide.classList.add("is-center");
-        else if (dist === 1) slide.classList.add("is-near");
-      });
-      var realIndex = realIndexOf(current);
-      var mid = Math.floor(realCount / 2);
-      dots.forEach(function (dot, i) {
-        dot.classList.toggle("is-active", i === realIndex);
-        // Reorder (via flex order) so the active dot always sits in the
-        // middle with the same number of dots wrapped around it on each
-        // side -- a little cycle of its own, echoing the photo carousel.
-        dot.style.order = (i - realIndex + mid + realCount) % realCount;
-      });
-    }
-
-    function settle() {
-      if (current === 0) {
-        current = lastPos - 1;
-        centerSlide(current, false);
-        updateClasses();
-      } else if (current === lastPos) {
-        current = 1;
-        centerSlide(current, false);
-        updateClasses();
+    if (reduced) {
+      // Leave it as a single still row; nothing to animate.
+    } else {
+      // How wide one full lap is, measured once after the DOM holds at
+      // least two laps' worth of slides.
+      function lapWidth() {
+        var afterOneLap = funTrack.children[realCount];
+        return afterOneLap ? afterOneLap.offsetLeft - funTrack.children[0].offsetLeft : funTrack.scrollWidth;
       }
+
+      while (funTrack.scrollWidth < window.innerWidth * 1.2 + lapWidth()) {
+        realSlides.forEach(function (s) {
+          var clone = s.cloneNode(true);
+          clone.setAttribute("aria-hidden", "true");
+          funTrack.appendChild(clone);
+        });
+      }
+
+      var loop = lapWidth();
+      var pos = 0;
+      var last = null;
+      var paused = false;
+
+      funCarousel.addEventListener("mouseenter", function () { paused = true; });
+      funCarousel.addEventListener("mouseleave", function () { paused = false; });
+
+      function frame(ts) {
+        if (last === null) last = ts;
+        var dt = ts - last;
+        last = ts;
+        if (!paused) {
+          pos += (SPEED * dt) / 1000;
+          if (pos >= loop) pos -= loop;
+          funTrack.scrollLeft = pos;
+        }
+
+        var rect = funTrack.getBoundingClientRect();
+        var centerX = rect.left + rect.width / 2;
+        Array.prototype.forEach.call(funTrack.children, function (slide) {
+          var r = slide.getBoundingClientRect();
+          var dist = Math.abs(r.left + r.width / 2 - centerX);
+          var t = Math.max(0, 1 - dist / (rect.width * 0.6));
+          slide.style.transform = "scale(" + (0.82 + 0.26 * t).toFixed(3) + ")";
+          slide.style.opacity = (0.45 + 0.55 * t).toFixed(2);
+        });
+
+        requestAnimationFrame(frame);
+      }
+
+      requestAnimationFrame(frame);
+
+      window.addEventListener("resize", function () { loop = lapWidth(); });
     }
-
-    function goTo(pos, userInitiated) {
-      current = pos;
-      centerSlide(current, true);
-      updateClasses();
-      if (userInitiated) restart();
-      clearTimeout(settleTimer);
-      settleTimer = setTimeout(settle, 500);
-    }
-
-    function restart() {
-      if (timer) clearInterval(timer);
-      if (reduced) return;
-      timer = setInterval(function () { goTo(current + 1); }, 4000);
-    }
-
-    var prevBtn = funCarousel.querySelector(".fc-prev");
-    var nextBtn = funCarousel.querySelector(".fc-next");
-    if (prevBtn) prevBtn.addEventListener("click", function () { goTo(current - 1, true); });
-    if (nextBtn) nextBtn.addEventListener("click", function () { goTo(current + 1, true); });
-
-    funCarousel.addEventListener("mouseenter", function () { if (timer) clearInterval(timer); });
-    funCarousel.addEventListener("mouseleave", restart);
-
-    centerSlide(current, false);
-    updateClasses();
-    restart();
   }
 })();
