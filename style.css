@@ -715,6 +715,20 @@ footer a:hover { color: var(--purple); text-decoration: underline; text-underlin
   color: var(--ink);
 }
 
+.project-card .project-org {
+  display: inline-block;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--purple);
+  background: var(--lav);
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  margin: 0 0 0.85rem;
+}
+
 .project-card p { margin: 0 0 0.6rem; font-size: 0.95rem; }
 .project-card p:last-child { margin-bottom: 0; }
 
