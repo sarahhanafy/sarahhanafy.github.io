@@ -205,9 +205,41 @@
       });
     }
   }
-  /* ---------- scroll reveal ---------- */
-
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- ticker ---------- */
+  // Each ticker only has one copy of its phrase in the HTML. Clone it
+  // enough times that the track is comfortably wider than the window
+  // (2.5x), then shift the whole animation by exactly one copy's pixel
+  // width -- so however long the phrase is, and however wide the
+  // screen, it reads as the same phrase repeating with no blank gap.
+  (function () {
+    var tracks = [].slice.call(document.querySelectorAll(".ticker-track"));
+    if (!tracks.length) return;
+
+    function fill(track) {
+      var template = track.children[0];
+      if (!template) return;
+      while (track.children.length > 1) track.removeChild(track.lastElementChild);
+      if (reduced) return; // one copy, no animation, nothing to fill
+      var copyWidth = template.getBoundingClientRect().width;
+      if (!copyWidth) return;
+      var target = window.innerWidth * 2.5;
+      while (track.scrollWidth < target) track.appendChild(template.cloneNode(true));
+      track.style.setProperty("--ticker-shift", -copyWidth + "px");
+    }
+
+    function fillAll() { tracks.forEach(fill); }
+
+    fillAll();
+    var resizeTimer;
+    window.addEventListener("resize", function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(fillAll, 200);
+    });
+  })();
+
+  /* ---------- scroll reveal ---------- */
   var targets = [].slice.call(document.querySelectorAll(".band .inner, .stat"));
 
   targets.forEach(function (el) { el.classList.add("reveal"); });
@@ -280,6 +312,17 @@
       return pos - 1;
     }
 
+    // Centers a slide within the track's own horizontal scroll, and
+    // nothing else. scrollIntoView looked equivalent but, on a track
+    // that starts the page far down, also scrolled the whole window
+    // down to it on first load -- this only ever touches funTrack.
+    function centerSlide(pos, smooth) {
+      var el = allSlides[pos];
+      var target = el.offsetLeft - (funTrack.clientWidth - el.clientWidth) / 2;
+      if (smooth) funTrack.scrollTo({ left: target, behavior: "smooth" });
+      else funTrack.scrollLeft = target;
+    }
+
     function updateClasses() {
       allSlides.forEach(function (slide, pos) {
         slide.classList.remove("is-center", "is-near");
@@ -301,18 +344,18 @@
     function settle() {
       if (current === 0) {
         current = lastPos - 1;
-        allSlides[current].scrollIntoView({ behavior: "auto", inline: "center", block: "nearest" });
+        centerSlide(current, false);
         updateClasses();
       } else if (current === lastPos) {
         current = 1;
-        allSlides[current].scrollIntoView({ behavior: "auto", inline: "center", block: "nearest" });
+        centerSlide(current, false);
         updateClasses();
       }
     }
 
     function goTo(pos, userInitiated) {
       current = pos;
-      allSlides[current].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      centerSlide(current, true);
       updateClasses();
       if (userInitiated) restart();
       clearTimeout(settleTimer);
@@ -333,7 +376,7 @@
     funCarousel.addEventListener("mouseenter", function () { if (timer) clearInterval(timer); });
     funCarousel.addEventListener("mouseleave", restart);
 
-    allSlides[current].scrollIntoView({ behavior: "auto", inline: "center", block: "nearest" });
+    centerSlide(current, false);
     updateClasses();
     restart();
   }

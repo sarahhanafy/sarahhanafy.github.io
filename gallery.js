@@ -249,3 +249,34 @@
     else if (e.key === "ArrowRight") step(1);
   });
 })();
+
+/* ---------- ticker ---------- */
+// Same fill as script.js's copy, kept here too since this page doesn't
+// load script.js. See that file for the full explanation.
+(function () {
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var tracks = [].slice.call(document.querySelectorAll(".ticker-track"));
+  if (!tracks.length) return;
+
+  function fill(track) {
+    var template = track.children[0];
+    if (!template) return;
+    while (track.children.length > 1) track.removeChild(track.lastElementChild);
+    if (reduced) return;
+    var copyWidth = template.getBoundingClientRect().width;
+    if (!copyWidth) return;
+    var target = window.innerWidth * 2.5;
+    while (track.scrollWidth < target) track.appendChild(template.cloneNode(true));
+    track.style.setProperty("--ticker-shift", -copyWidth + "px");
+  }
+
+  function fillAll() { tracks.forEach(fill); }
+
+  fillAll();
+  var resizeTimer;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(fillAll, 200);
+  });
+})();

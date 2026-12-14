@@ -55,13 +55,17 @@ body {
 .ticker-track {
   display: inline-flex;
   animation: slide 38s linear infinite;
+  /* How far one lap travels -- exactly the width of one copy of the
+     text, in px. script.js measures this and sets it per-page, so the
+     loop stays seamless no matter the phrase length or screen width. */
+  --ticker-shift: -50%;
 }
 
 .ticker-track span { padding-right: 2rem; }
 
 @keyframes slide {
   from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
+  to   { transform: translateX(var(--ticker-shift)); }
 }
 
 /* ---------- nav ---------- */
@@ -537,11 +541,9 @@ footer a:hover { color: var(--purple); text-decoration: underline; text-underlin
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  /* Without the scroll animation the two looping copies of the ticker text
-     would just sit side by side, reading as duplicated text -- hide the
-     second (duplicate) copy so reduced-motion visitors see it once. */
+  /* script.js skips cloning the ticker text under reduced motion, so
+     there's only ever the one copy here -- just stop the animation. */
   .ticker-track { animation: none; }
-  .ticker-track span:nth-child(2) { display: none; }
   .reveal { opacity: 1; transform: none; }
   * { transition-duration: 0.01ms !important; }
 }
