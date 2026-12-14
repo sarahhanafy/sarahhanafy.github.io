@@ -240,18 +240,6 @@ body {
   border-top: 2px solid var(--line);
 }
 
-.about-grid {
-  display: grid;
-  grid-template-columns: 26rem 1fr;
-  gap: 2.5rem;
-  align-items: start;
-}
-
-/* same min-width:auto fix as .hero-photo below -- the carousel's
-   unshrinkable cloned-slide row would otherwise force this grid
-   column (and the page) to stretch to fit it. */
-.about-carousel { min-width: 0; }
-
 .headshot {
   width: 100%;
   height: auto;
@@ -303,23 +291,28 @@ body {
   margin: 0 0 1.1rem;
 }
 
+.about-carousel {
+  max-width: 48rem;
+  margin: 2.75rem auto 0;
+}
+
 .fun-carousel {
   position: relative;
   overflow: hidden;
-  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
 }
 
 .fc-track {
   display: flex;
   align-items: center;
-  gap: 1.1rem;
+  gap: 1.4rem;
   overflow: hidden;
 }
 
 .fc-slide {
   flex: 0 0 auto;
-  width: 8.5rem;
+  width: 11.5rem;
   margin: 0;
   will-change: transform, opacity;
 }
@@ -554,7 +547,7 @@ footer a:hover { color: var(--purple); text-decoration: underline; text-underlin
   .buttons { flex-direction: column; align-items: stretch; }
   .btn { text-align: center; }
   .hero-about { margin-top: 2.75rem; padding-top: 2.5rem; }
-  .fc-slide { width: 7.25rem; }
+  .fc-slide { width: 9rem; }
   .hero-photo .headshot { max-width: 12rem; }
 }
 
@@ -775,10 +768,6 @@ footer a:hover { color: var(--purple); text-decoration: underline; text-underlin
   height: 3.5rem;
   font-size: 1.75rem;
   flex: none;
-}
-
-@media (max-width: 760px) {
-  .about-grid { grid-template-columns: 1fr; gap: 1.5rem; }
 }
 
 @media (max-width: 640px) {
