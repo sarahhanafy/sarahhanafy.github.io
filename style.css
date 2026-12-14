@@ -242,10 +242,15 @@ body {
 
 .about-grid {
   display: grid;
-  grid-template-columns: 17rem 1fr;
+  grid-template-columns: 26rem 1fr;
   gap: 2.5rem;
   align-items: start;
 }
+
+/* same min-width:auto fix as .hero-photo below -- the carousel's
+   unshrinkable cloned-slide row would otherwise force this grid
+   column (and the page) to stretch to fit it. */
+.about-carousel { min-width: 0; }
 
 .headshot {
   width: 100%;
@@ -275,14 +280,11 @@ body {
   margin: 0 auto;
 }
 
-/* The carousel track holds many cloned, non-shrinking slides in a row
-   (it has to, to loop seamlessly) and a grid item's default min-width
-   is "auto", which means fit all of that unshrunk content -- so
-   without this, the whole grid column (and the page) stretched out to
-   the track's full unclipped width instead of just clipping it. */
-.hero-carousel { min-width: 0; }
+/* the professional headshot, beside the name */
+.hero-photo { display: flex; justify-content: center; }
+.hero-photo .headshot { max-width: 19rem; }
 
-/* ---------- fun carousel (beside the name in the hero) ---------- */
+/* ---------- fun carousel (down with the about blurb) ---------- */
 /* Drifts continuously, forever, at a constant speed -- no stepping or
    pausing. script.js clones the slides enough times to outrun the
    screen and rewinds by one lap's width once it's scrolled past it
@@ -537,7 +539,6 @@ footer a:hover { color: var(--purple); text-decoration: underline; text-underlin
 
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-  .hero-carousel { max-width: min(28rem, 100%); margin: 0 auto; }
 }
 
 @media (max-width: 640px) {
@@ -553,6 +554,7 @@ footer a:hover { color: var(--purple); text-decoration: underline; text-underlin
   .btn { text-align: center; }
   .hero-about { margin-top: 2.75rem; padding-top: 2.5rem; }
   .fc-slide { width: 7.25rem; }
+  .hero-photo .headshot { max-width: 12rem; }
 }
 
 /* ---------- design gallery ---------- */
@@ -776,7 +778,6 @@ footer a:hover { color: var(--purple); text-decoration: underline; text-underlin
 
 @media (max-width: 760px) {
   .about-grid { grid-template-columns: 1fr; gap: 1.5rem; }
-  .headshot { max-width: 15rem; }
 }
 
 @media (max-width: 640px) {

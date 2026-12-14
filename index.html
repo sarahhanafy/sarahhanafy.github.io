@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=28" />
+  <link rel="stylesheet" href="style.css?v=29" />
 </head>
 <body>
 
@@ -63,33 +63,10 @@
         </div>
       </div>
 
-      <!-- a little, always-drifting filmstrip of life outside of code -->
-      <div class="hero-carousel">
-        <p class="carousel-label">a little about me</p>
-        <div class="fun-carousel" id="funCarousel">
-          <div class="fc-track" id="funTrack">
-            <figure class="fc-slide">
-              <img src="about/01-outside-rainier.jpg" alt="Pointing up toward the summit on a snowy trail at Mt. Rainier" loading="lazy" />
-              <figcaption><span class="fc-text">Mt. Rainier</span></figcaption>
-            </figure>
-            <figure class="fc-slide">
-              <img src="about/03-sports-worldcup.jpg" alt="Holding up an Egypt flag at a FIFA World Cup match in Seattle" loading="lazy" />
-              <figcaption><span class="fc-text">Egypt &#64; the World Cup</span></figcaption>
-            </figure>
-            <figure class="fc-slide">
-              <img src="about/02-outside-banff.jpg" alt="Standing on a ridge overlooking Lake Louise in Banff National Park" loading="lazy" />
-              <figcaption><span class="fc-text">Banff, Canada</span></figcaption>
-            </figure>
-            <figure class="fc-slide">
-              <img src="about/04-building-dubhacks.jpg" alt="Posing in front of the DubHacks balloon sign with a fellow organizer" loading="lazy" />
-              <figcaption><span class="fc-text">DubHacks</span></figcaption>
-            </figure>
-            <figure class="fc-slide">
-              <img src="about/05-research-poster.jpg" alt="Presenting a research poster on AI communication styles at the Allen School" loading="lazy" />
-              <figcaption><span class="fc-text">UW CSE research</span></figcaption>
-            </figure>
-          </div>
-        </div>
+      <!-- professional headshot, beside the name -->
+      <div class="hero-photo">
+        <img class="headshot" src="images/headshot.jpg" width="760" height="950"
+             alt="Sarah Hanafy" />
       </div>
     </div>
 
@@ -97,8 +74,34 @@
     <div class="hero-about" id="about">
       <div class="inner">
         <div class="about-grid">
-          <img class="headshot" src="images/headshot.jpg" width="760" height="950"
-               alt="Sarah Hanafy" />
+          <!-- a little, always-drifting filmstrip of life outside of code -->
+          <div class="about-carousel">
+            <p class="carousel-label">a little about me</p>
+            <div class="fun-carousel" id="funCarousel">
+              <div class="fc-track" id="funTrack">
+                <figure class="fc-slide">
+                  <img src="about/01-outside-rainier.jpg" alt="Pointing up toward the summit on a snowy trail at Mt. Rainier" loading="lazy" />
+                  <figcaption><span class="fc-text">Mt. Rainier</span></figcaption>
+                </figure>
+                <figure class="fc-slide">
+                  <img src="about/03-sports-worldcup.jpg" alt="Holding up an Egypt flag at a FIFA World Cup match in Seattle" loading="lazy" />
+                  <figcaption><span class="fc-text">Egypt &#64; the World Cup</span></figcaption>
+                </figure>
+                <figure class="fc-slide">
+                  <img src="about/02-outside-banff.jpg" alt="Standing on a ridge overlooking Lake Louise in Banff National Park" loading="lazy" />
+                  <figcaption><span class="fc-text">Banff, Canada</span></figcaption>
+                </figure>
+                <figure class="fc-slide">
+                  <img src="about/04-building-dubhacks.jpg" alt="Posing in front of the DubHacks balloon sign with a fellow organizer" loading="lazy" />
+                  <figcaption><span class="fc-text">DubHacks</span></figcaption>
+                </figure>
+                <figure class="fc-slide">
+                  <img src="about/05-research-poster.jpg" alt="Presenting a research poster on AI communication styles at the Allen School" loading="lazy" />
+                  <figcaption><span class="fc-text">UW CSE research</span></figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
           <div class="prose">
             <p>
               I study computer science at the Paul G. Allen School, minoring in
