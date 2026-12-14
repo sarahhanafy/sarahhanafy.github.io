@@ -241,44 +241,75 @@
   }
 
   // ---------- fun carousel (About) ----------
+  // Real slides are cloned at each end (first clone appended after the
+  // last real slide, last clone prepended before the first) so the
+  // carousel can keep scrolling in one direction forever. Once a scroll
+  // lands on a clone, we silently (no animation) snap back to the real
+  // slide it's standing in for, so it looks like a seamless loop.
   var funTrack = document.getElementById("funTrack");
   var funCarousel = document.getElementById("funCarousel");
   var funDotsWrap = document.getElementById("funDots");
 
   if (funTrack && funCarousel && funDotsWrap) {
-    var slides = Array.prototype.slice.call(funTrack.children);
-    var current = 0;
+    var allSlides = Array.prototype.slice.call(funTrack.children);
+    var realCount = allSlides.length - 2; // minus the two clones
+    var lastPos = allSlides.length - 1;
+    var current = 1; // start on the first real slide
     var timer = null;
+    var settleTimer = null;
 
-    slides.forEach(function (slide, i) {
-      var dot = document.createElement("button");
-      dot.type = "button";
-      dot.className = "fc-dot";
-      dot.setAttribute("aria-label", "Go to photo " + (i + 1));
-      dot.addEventListener("click", function () { goTo(i, true); });
-      funDotsWrap.appendChild(dot);
-      slide.addEventListener("click", function () { goTo(i, true); });
-    });
+    for (var i = 0; i < realCount; i++) {
+      (function (i) {
+        var dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "fc-dot";
+        dot.setAttribute("aria-label", "Go to photo " + (i + 1));
+        dot.addEventListener("click", function () { goTo(i + 1, true); });
+        funDotsWrap.appendChild(dot);
+      })(i);
+    }
     var dots = Array.prototype.slice.call(funDotsWrap.children);
 
+    allSlides.forEach(function (slide, pos) {
+      slide.addEventListener("click", function () { goTo(pos, true); });
+    });
+
+    function realIndexOf(pos) {
+      if (pos === 0) return realCount - 1;
+      if (pos === lastPos) return 0;
+      return pos - 1;
+    }
+
     function updateClasses() {
-      slides.forEach(function (slide, i) {
+      allSlides.forEach(function (slide, pos) {
         slide.classList.remove("is-center", "is-near");
-        var dist = Math.min(
-          Math.abs(i - current),
-          slides.length - Math.abs(i - current)
-        );
+        var dist = Math.abs(pos - current);
         if (dist === 0) slide.classList.add("is-center");
         else if (dist === 1) slide.classList.add("is-near");
       });
-      dots.forEach(function (dot, i) { dot.classList.toggle("is-active", i === current); });
+      var realIndex = realIndexOf(current);
+      dots.forEach(function (dot, i) { dot.classList.toggle("is-active", i === realIndex); });
     }
 
-    function goTo(i, userInitiated) {
-      current = (i + slides.length) % slides.length;
-      slides[current].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    function settle() {
+      if (current === 0) {
+        current = lastPos - 1;
+        allSlides[current].scrollIntoView({ behavior: "auto", inline: "center", block: "nearest" });
+        updateClasses();
+      } else if (current === lastPos) {
+        current = 1;
+        allSlides[current].scrollIntoView({ behavior: "auto", inline: "center", block: "nearest" });
+        updateClasses();
+      }
+    }
+
+    function goTo(pos, userInitiated) {
+      current = pos;
+      allSlides[current].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
       updateClasses();
       if (userInitiated) restart();
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(settle, 500);
     }
 
     function restart() {
@@ -295,6 +326,7 @@
     funCarousel.addEventListener("mouseenter", function () { if (timer) clearInterval(timer); });
     funCarousel.addEventListener("mouseleave", restart);
 
+    allSlides[current].scrollIntoView({ behavior: "auto", inline: "center", block: "nearest" });
     updateClasses();
     restart();
   }
