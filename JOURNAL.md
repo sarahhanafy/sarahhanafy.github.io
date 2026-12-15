@@ -394,3 +394,7 @@ Spent time thinking about naming things. The hardest problem, as always.
 
 Today's curiosity: how git actually stores objects under the hood.
 
+## 2026-12-15 (day 104)
+
+Read up on rate limiting strategies -- token buckets are elegant.
+

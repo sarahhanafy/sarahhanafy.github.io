@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-14",
-  "day_number": 103,
-  "entry": "Today's curiosity: how git actually stores objects under the hood.",
-  "updated_at": "2026-12-14T23:46:49+00:00"
+  "date": "2026-12-15",
+  "day_number": 104,
+  "entry": "Read up on rate limiting strategies -- token buckets are elegant.",
+  "updated_at": "2026-12-15T11:58:11+00:00"
 }

@@ -488,5 +488,10 @@
     "date": "2026-12-14",
     "day": 103,
     "entry": "Today's curiosity: how git actually stores objects under the hood."
+  },
+  {
+    "date": "2026-12-15",
+    "day": 104,
+    "entry": "Read up on rate limiting strategies -- token buckets are elegant."
   }
 ]
