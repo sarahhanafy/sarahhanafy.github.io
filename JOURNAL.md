@@ -398,3 +398,7 @@ Today's curiosity: how git actually stores objects under the hood.
 
 Read up on rate limiting strategies -- token buckets are elegant.
 
+## 2026-12-16 (day 105)
+
+Practiced writing commit messages that explain *why*, not just *what*.
+
