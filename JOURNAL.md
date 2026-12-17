@@ -402,3 +402,7 @@ Read up on rate limiting strategies -- token buckets are elegant.
 
 Practiced writing commit messages that explain *why*, not just *what*.
 
+## 2026-12-17 (day 106)
+
+Learned how service workers make offline-first apps possible.
+

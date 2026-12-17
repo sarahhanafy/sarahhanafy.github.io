@@ -498,5 +498,10 @@
     "date": "2026-12-16",
     "day": 105,
     "entry": "Practiced writing commit messages that explain *why*, not just *what*."
+  },
+  {
+    "date": "2026-12-17",
+    "day": 106,
+    "entry": "Learned how service workers make offline-first apps possible."
   }
 ]
