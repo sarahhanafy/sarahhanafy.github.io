@@ -410,3 +410,7 @@ Learned how service workers make offline-first apps possible.
 
 Today I appreciated a well-designed API. Consistency really is a feature.
 
+## 2026-12-19 (day 108)
+
+Explored GraphQL vs REST tradeoffs for a hypothetical project.
+
