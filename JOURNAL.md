@@ -414,3 +414,7 @@ Today I appreciated a well-designed API. Consistency really is a feature.
 
 Explored GraphQL vs REST tradeoffs for a hypothetical project.
 
+## 2026-12-20 (day 109)
+
+Read about how browsers parse and render HTML step by step.
+

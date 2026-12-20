@@ -513,5 +513,10 @@
     "date": "2026-12-19",
     "day": 108,
     "entry": "Explored GraphQL vs REST tradeoffs for a hypothetical project."
+  },
+  {
+    "date": "2026-12-20",
+    "day": 109,
+    "entry": "Read about how browsers parse and render HTML step by step."
   }
 ]
