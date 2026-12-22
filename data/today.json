@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-21",
-  "day_number": 110,
-  "entry": "Today's win: caught a bug in code review before it shipped.",
-  "updated_at": "2026-12-21T22:33:05+00:00"
+  "date": "2026-12-22",
+  "day_number": 111,
+  "entry": "Learned about the actor model for concurrency. Different way of thinking.",
+  "updated_at": "2026-12-22T21:14:31+00:00"
 }
