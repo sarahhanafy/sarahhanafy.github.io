@@ -548,5 +548,10 @@
     "date": "2026-12-26",
     "day": 115,
     "entry": "Practiced a coding problem just for fun, no deadline attached."
+  },
+  {
+    "date": "2026-12-27",
+    "day": 116,
+    "entry": "Learned how content security policies help prevent XSS attacks."
   }
 ]

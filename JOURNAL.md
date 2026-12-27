@@ -442,3 +442,7 @@ Read about eventual consistency in distributed systems.
 
 Practiced a coding problem just for fun, no deadline attached.
 
+## 2026-12-27 (day 116)
+
+Learned how content security policies help prevent XSS attacks.
+
