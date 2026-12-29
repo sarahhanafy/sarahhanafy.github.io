@@ -446,3 +446,7 @@ Practiced a coding problem just for fun, no deadline attached.
 
 Learned how content security policies help prevent XSS attacks.
 
+## 2026-12-29 (day 118)
+
+Read about the tradeoffs between monoliths and microservices, yet again.
+

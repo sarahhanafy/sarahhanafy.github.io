@@ -553,5 +553,10 @@
     "date": "2026-12-27",
     "day": 116,
     "entry": "Learned how content security policies help prevent XSS attacks."
+  },
+  {
+    "date": "2026-12-29",
+    "day": 118,
+    "entry": "Read about the tradeoffs between monoliths and microservices, yet again."
   }
 ]
