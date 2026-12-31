@@ -450,3 +450,7 @@ Learned how content security policies help prevent XSS attacks.
 
 Read about the tradeoffs between monoliths and microservices, yet again.
 
+## 2026-12-31 (day 120)
+
+Spent an hour debugging a typo in an env var name. Classic.
+

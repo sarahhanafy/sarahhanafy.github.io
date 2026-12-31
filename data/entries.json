@@ -558,5 +558,10 @@
     "date": "2026-12-29",
     "day": 118,
     "entry": "Read about the tradeoffs between monoliths and microservices, yet again."
+  },
+  {
+    "date": "2026-12-31",
+    "day": 120,
+    "entry": "Spent an hour debugging a typo in an env var name. Classic."
   }
 ]
