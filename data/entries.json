@@ -563,5 +563,10 @@
     "date": "2026-12-31",
     "day": 120,
     "entry": "Spent an hour debugging a typo in an env var name. Classic."
+  },
+  {
+    "date": "2027-01-01",
+    "day": 121,
+    "entry": "Reading about CRDTs -- conflict-free replicated data types are wild."
   }
 ]

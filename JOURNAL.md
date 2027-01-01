@@ -454,3 +454,7 @@ Read about the tradeoffs between monoliths and microservices, yet again.
 
 Spent an hour debugging a typo in an env var name. Classic.
 
+## 2027-01-01 (day 121)
+
+Reading about CRDTs -- conflict-free replicated data types are wild.
+

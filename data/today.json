@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-31",
-  "day_number": 120,
-  "entry": "Spent an hour debugging a typo in an env var name. Classic.",
-  "updated_at": "2026-12-31T21:37:00+00:00"
+  "date": "2027-01-01",
+  "day_number": 121,
+  "entry": "Reading about CRDTs -- conflict-free replicated data types are wild.",
+  "updated_at": "2027-01-01T20:51:40+00:00"
 }
